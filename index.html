@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ohm's Law Word Scramble</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 400px; width: 90%; }
+        h1 { color: #1a73e8; text-align: center; margin-bottom: 1.5rem; border-bottom: 2px solid #e8f0fe; padding-bottom: 10px; }
+        .word-group { margin-bottom: 1.2rem; }
+        label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: #3c4043; }
+        input { width: 100%; padding: 10px; border: 2px solid #dadce0; border-radius: 6px; font-size: 1rem; transition: border-color 0.2s; box-sizing: border-box; }
+        input:focus { border-color: #1a73e8; outline: none; }
+        button { width: 100%; padding: 12px; background-color: #1a73e8; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1.1rem; font-weight: bold; margin-top: 10px; transition: background 0.3s; }
+        button:hover { background-color: #1557b0; }
+        #result { margin-top: 1.5rem; text-align: center; font-weight: bold; min-height: 1.5rem; border-radius: 4px; padding: 8px; }
+        .correct { background-color: #e6f4ea; color: #137333; }
+        .incorrect { background-color: #fce8e6; color: #c5221f; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>⚡ Ohm's Scramble</h1>
+        <div id="quiz">
+            <div class="word-group">
+                <label>1. Scramble: HMO</label>
+                <input type="text" id="w1" placeholder="The unit of resistance">
+            </div>
+            <div class="word-group">
+                <label>2. Scramble: TLVO</label>
+                <input type="text" id="w2" placeholder="The unit of voltage">
+            </div>
+            <div class="word-group">
+                <label>3. Scramble: REEMPA</label>
+                <input type="text" id="w3" placeholder="The unit of current">
+            </div>
+            <button onclick="checkAnswers()">Check Answers</button>
+            <p id="result"></p>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswers() {
+            const a1 = document.getElementById('w1').value.toLowerCase().trim();
+            const a2 = document.getElementById('w2').value.toLowerCase().trim();
+            const a3 = document.getElementById('w3').value.toLowerCase().trim();
+            const res = document.getElementById('result');
+
+            if (a1 === 'ohm' && a2 === 'volt' && a3 === 'ampere') {
+                res.className = 'correct';
+                res.innerText = "High Voltage! You got them all right! ⚡";
+            } else {
+                res.className = 'incorrect';
+                res.innerText = "There's some resistance... try again! 🛠️";
+            }
+        }
+    </script>
+</body>
+</html>
